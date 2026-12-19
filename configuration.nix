@@ -30,12 +30,15 @@
 	  vivaldi
 	  krita
 	  amneziawg-tools
+	  gnomeExtensions.kiwi-is-not-apple
+	  gnomeExtensions.kiwi-menu
 	  efibootmgr
   ];
   
   environment.shells = with pkgs; [fish]; users.defaultUserShell = pkgs.fish;
-
-  fonts.packages = with pkgs; [nerd-fonts.terminess-ttf noto-fonts-cjk-serif];
+  environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome-user-docs ];
+  
+  fonts.packages = with pkgs; [noto-fonts-cjk-serif];
   
   programs = {
     fish = {
@@ -47,17 +50,19 @@
   };
 
   security = {
-    rtkit.enable = true;
     sudo.extraRules = [{
       users = [ "rusu" ];
       commands = [{ command = "/run/current-system/sw/bin/tlp"; options = [ "NOPASSWD" ]; }];
     }];
   };
   services = {
-    desktopManager.pantheon.enable = true;
-    xserver = {
-      enable = true;
-    };
+    displayManager.gdm.enable = true;
+    desktopManager.gnome {
+	  enable = true;
+	  core-apps.enable = false;
+	  core-developer-tools.enable = false;
+	  games.enable = false;
+	}
     fprintd.enable = true;
     tlp = {
       enable = false;
@@ -85,9 +90,7 @@
       alsa.support32Bit = true;
       pulse.enable = true;
       wireplumber.enable = true;
-    };
-    dbus.enable = true;
-    gnome.gnome-keyring.enable = true;  
+    }; 
   };
   
   time.timeZone = "Europe/Moscow";
