@@ -32,7 +32,6 @@
 	  amneziawg-tools
 	  gnomeExtensions.kiwi-is-not-apple
 	  gnomeExtensions.kiwi-menu
-	  efibootmgr
   ];
   
   environment.shells = with pkgs; [fish]; users.defaultUserShell = pkgs.fish;
